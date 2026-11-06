@@ -24,3 +24,7 @@ data/splits/**/*.csv
 # large pseudonymous split manifests (regenerate from raw data + seed)
 data/splits/*.csv
 data/splits/**/*.csv
+
+# large pseudonymous split manifests (regenerate from raw data + seed)
+data/splits/*.csv
+data/splits/**/*.csv
