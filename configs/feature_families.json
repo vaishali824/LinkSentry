@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "description": "Disjoint URL feature families for Milestone 5A; every extractor feature is assigned exactly once.",
+  "families": {
+    "length": [
+      "url_length",
+      "hostname_length"
+    ],
+    "host_structure": [
+      "subdomain_count"
+    ],
+    "path_query": [
+      "path_length",
+      "query_length",
+      "percent_escape_count",
+      "percent_encoding_ratio",
+      "malformed_percent_escape_count",
+      "query_parameter_count"
+    ],
+    "scheme_port_userinfo": [
+      "scheme_is_https",
+      "non_default_port_present",
+      "userinfo_present",
+      "parse_failed"
+    ],
+    "character_counts": [
+      "dot_count",
+      "hyphen_count",
+      "digit_count",
+      "at_sign_count",
+      "double_slash_count",
+      "percent_sign_count",
+      "equals_count",
+      "ampersand_count",
+      "question_mark_count",
+      "underscore_count"
+    ],
+    "entropy": [
+      "host_shannon_entropy",
+      "url_shannon_entropy"
+    ],
+    "ip_punycode": [
+      "host_is_ip",
+      "host_is_ipv4",
+      "host_is_ipv6",
+      "host_is_noncanonical_ip_like",
+      "host_ip_decimal_form",
+      "host_ip_hex_form",
+      "host_ip_octal_form",
+      "host_has_punycode",
+      "host_has_non_ascii"
+    ],
+    "brand_tld": [
+      "tld_in_suspicious_snapshot",
+      "brand_token_in_subdomain_or_path",
+      "brand_token_in_registrable_domain",
+      "brand_token_off_domain_count",
+      "brand_token_registrable_domain_count"
+    ]
+  }
+}

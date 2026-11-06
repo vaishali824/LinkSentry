@@ -1,0 +1,626 @@
+{
+  "audit_metadata": {
+    "generated_utc": "2026-11-04T10:27:57.541860+00:00",
+    "python_version": "3.14.2",
+    "pandas_version": "3.0.3",
+    "tldextract_version": "5.3.0",
+    "input_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+    "archive_filename": "phiusiil_source.zip",
+    "source_archive_url_basename": "phiusiil%2Bphishing%2Burl%2Bdataset.zip",
+    "source_csv_member_filename": "PhiUSIIL_Phishing_URL_Dataset.csv",
+    "archive_sha256": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+    "download_date": "2026-11-04",
+    "source_dataset": "https://archive.ics.uci.edu/dataset/967/phiusiil%2Bphishing%2Burl%2Bdataset",
+    "source_download_url": "https://archive.ics.uci.edu/static/public/967/phiusiil%2Bphishing%2Burl%2Bdataset.zip",
+    "dataset_doi": "10.1016/j.cose.2023.103545",
+    "public_suffix_parser": "tldextract 5.3.0; bundled PSL snapshot 2025-04-07_15-51-09_UTC; SHA-256 b69315c085d53972724b8f2df111ffc329b0c84fe0a47d62c8c91655cc774a38; network fetching disabled; private suffixes included",
+    "label_mapping": {
+      "original_0": "phishing (internal 1)",
+      "original_1": "legitimate (internal 0)"
+    },
+    "network_requests_made_for_url_values": 0
+  },
+  "schema": {
+    "row_count": 235795,
+    "columns": [
+      "FILENAME",
+      "URL",
+      "URLLength",
+      "Domain",
+      "DomainLength",
+      "IsDomainIP",
+      "TLD",
+      "URLSimilarityIndex",
+      "CharContinuationRate",
+      "TLDLegitimateProb",
+      "URLCharProb",
+      "TLDLength",
+      "NoOfSubDomain",
+      "HasObfuscation",
+      "NoOfObfuscatedChar",
+      "ObfuscationRatio",
+      "NoOfLettersInURL",
+      "LetterRatioInURL",
+      "NoOfDegitsInURL",
+      "DegitRatioInURL",
+      "NoOfEqualsInURL",
+      "NoOfQMarkInURL",
+      "NoOfAmpersandInURL",
+      "NoOfOtherSpecialCharsInURL",
+      "SpacialCharRatioInURL",
+      "IsHTTPS",
+      "LineOfCode",
+      "LargestLineLength",
+      "HasTitle",
+      "Title",
+      "DomainTitleMatchScore",
+      "URLTitleMatchScore",
+      "HasFavicon",
+      "Robots",
+      "IsResponsive",
+      "NoOfURLRedirect",
+      "NoOfSelfRedirect",
+      "HasDescription",
+      "NoOfPopup",
+      "NoOfiFrame",
+      "HasExternalFormSubmit",
+      "HasSocialNet",
+      "HasSubmitButton",
+      "HasHiddenFields",
+      "HasPasswordField",
+      "Bank",
+      "Pay",
+      "Crypto",
+      "HasCopyrightInfo",
+      "NoOfImage",
+      "NoOfCSS",
+      "NoOfJS",
+      "NoOfSelfRef",
+      "NoOfEmptyRef",
+      "NoOfExternalRef",
+      "label"
+    ],
+    "url_column": "URL",
+    "label_column": "label",
+    "required_columns_present": true
+  },
+  "counts": {
+    "total_records": 235795,
+    "original_phishing_label_0": 100945,
+    "original_legitimate_label_1": 134850,
+    "missing_urls": 0,
+    "empty_or_whitespace_urls": 0,
+    "missing_labels": 0,
+    "unexpected_label_rows": 0,
+    "exact_duplicate_url_rows_after_first": 425,
+    "distinct_urls_in_duplicate_groups": 425,
+    "duplicate_complete_record_rows_after_first": 0,
+    "whitespace_trim_duplicate_incremental_rows": 0,
+    "potential_normalized_url_duplicate_rows_after_first": 900,
+    "unique_hostnames": 220077,
+    "unique_registrable_domains": 197538,
+    "registrable_domains_with_both_labels": 106,
+    "url_parse_failures": 0,
+    "ip_literal_url_rows": 608,
+    "punycode_hostname_rows": 151,
+    "missing_scheme_rows": 0
+  },
+  "format_anomalies": {
+    "fragment_present": 832,
+    "ip_literal_host": 608,
+    "punycode_host": 151,
+    "userinfo": 10
+  },
+  "scheme_counts": {
+    "http": 51749,
+    "https": 184046
+  },
+  "mixed_label_domains": {
+    "agilecrm.com": {
+      "0": 3,
+      "1": 1
+    },
+    "washington.edu": {
+      "1": 11,
+      "0": 1
+    },
+    "tracemyip.org": {
+      "1": 1,
+      "0": 1
+    },
+    "mailblaze.com": {
+      "1": 1,
+      "0": 3
+    },
+    "pinata.cloud": {
+      "1": 1,
+      "0": 275
+    },
+    "clickfunnels.com": {
+      "0": 9,
+      "1": 1
+    },
+    "linkedin.com": {
+      "0": 1,
+      "1": 1
+    },
+    "ikarussecurity.com": {
+      "1": 1,
+      "0": 1
+    },
+    "sydneyartsguide.com.au": {
+      "0": 1,
+      "1": 1
+    },
+    "conectcar.com": {
+      "0": 4,
+      "1": 1
+    },
+    "portfoliobox.net": {
+      "0": 1,
+      "1": 1
+    },
+    "goo.ne.jp": {
+      "0": 1,
+      "1": 1
+    },
+    "unpas.ac.id": {
+      "0": 2,
+      "1": 1
+    },
+    "zpool.ca": {
+      "0": 1,
+      "1": 1
+    },
+    "uni-heidelberg.de": {
+      "1": 5,
+      "0": 2
+    },
+    "im-creator.com": {
+      "1": 1,
+      "0": 1
+    },
+    "webwire.com": {
+      "0": 1,
+      "1": 1
+    },
+    "webs.com": {
+      "1": 1,
+      "0": 1
+    },
+    "w3.org": {
+      "0": 1,
+      "1": 1
+    },
+    "whatismypublicip.com": {
+      "1": 1,
+      "0": 1
+    },
+    "adobe.com": {
+      "0": 8,
+      "1": 1
+    },
+    "wikidot.com": {
+      "0": 18,
+      "1": 1
+    },
+    "phplist.com": {
+      "1": 1,
+      "0": 1
+    },
+    "ipify.org": {
+      "0": 1,
+      "1": 1
+    },
+    "1x.com": {
+      "0": 1,
+      "1": 1
+    },
+    "mobills.com.br": {
+      "1": 1,
+      "0": 1
+    },
+    "uem.mz": {
+      "0": 2,
+      "1": 1
+    },
+    "yola.com": {
+      "0": 1,
+      "1": 1
+    },
+    "bookmark.com": {
+      "0": 4,
+      "1": 1
+    },
+    "cutt.ly": {
+      "0": 35,
+      "1": 1
+    },
+    "kashmirhills.com": {
+      "0": 2,
+      "1": 1
+    },
+    "electrum.org": {
+      "1": 1,
+      "0": 1
+    },
+    "airlinemeals.net": {
+      "1": 1,
+      "0": 1
+    },
+    "ufes.br": {
+      "0": 1,
+      "1": 1
+    },
+    "mercubuana-yogya.ac.id": {
+      "0": 1,
+      "1": 1
+    },
+    "education.gouv.fr": {
+      "0": 1,
+      "1": 1
+    },
+    "acm.org": {
+      "1": 1,
+      "0": 1
+    },
+    "cleverreach.com": {
+      "1": 1,
+      "0": 1
+    },
+    "dailynk.com": {
+      "0": 1,
+      "1": 1
+    },
+    "guysboroughjournal.com": {
+      "0": 1,
+      "1": 1
+    },
+    "www.nsupdate.info": {
+      "0": 1,
+      "1": 1
+    },
+    "squarespace.com": {
+      "1": 1,
+      "0": 3
+    },
+    "mofa.go.ug": {
+      "0": 1,
+      "1": 1
+    },
+    "odoo.com": {
+      "0": 6,
+      "1": 1
+    },
+    "jatimprov.go.id": {
+      "1": 1,
+      "0": 1
+    },
+    "laemchabanggolf.com": {
+      "1": 1,
+      "0": 1
+    },
+    "nylas.com": {
+      "0": 1,
+      "1": 1
+    },
+    "office.com": {
+      "0": 6,
+      "1": 1
+    },
+    "fruit.com": {
+      "1": 1,
+      "0": 1
+    },
+    "podia.com": {
+      "0": 3,
+      "1": 1
+    },
+    "sender.net": {
+      "0": 2,
+      "1": 1
+    },
+    "ui.edu.ng": {
+      "0": 2,
+      "1": 1
+    },
+    "sharefile.com": {
+      "1": 1,
+      "0": 1
+    },
+    "whatismybrowser.com": {
+      "0": 1,
+      "1": 1
+    },
+    "amna.gr": {
+      "1": 1,
+      "0": 1
+    },
+    "bestdoctors.com": {
+      "0": 3,
+      "1": 1
+    },
+    "whattomine.com": {
+      "1": 1,
+      "0": 1
+    },
+    "cbass.com": {
+      "1": 1,
+      "0": 1
+    },
+    "indushealthplus.com": {
+      "0": 3,
+      "1": 1
+    },
+    "vpncompare.co.uk": {
+      "0": 1,
+      "1": 1
+    },
+    "dewa.gov.ae": {
+      "1": 1,
+      "0": 3
+    },
+    "docsend.com": {
+      "0": 4,
+      "1": 1
+    },
+    "alphauniforms.ae": {
+      "0": 1,
+      "1": 1
+    },
+    "chippc.com": {
+      "1": 1,
+      "0": 1
+    },
+    "adgf.am": {
+      "0": 1,
+      "1": 1
+    },
+    "yougetsignal.com": {
+      "0": 1,
+      "1": 1
+    },
+    "che-fare.com": {
+      "1": 1,
+      "0": 1
+    },
+    "clickup.com": {
+      "0": 1,
+      "1": 1
+    },
+    "ucd.ie": {
+      "1": 1,
+      "0": 1
+    },
+    "cargillsceylon.com": {
+      "0": 1,
+      "1": 1
+    },
+    "coinmama.com": {
+      "1": 1,
+      "0": 1
+    },
+    "oit.ac.jp": {
+      "1": 1,
+      "0": 1
+    },
+    "indire.it": {
+      "0": 1,
+      "1": 1
+    },
+    "valmieraszinas.lv": {
+      "1": 1,
+      "0": 1
+    },
+    "cne.cl": {
+      "0": 2,
+      "1": 1
+    },
+    "imcreator.com": {
+      "1": 1,
+      "0": 1
+    },
+    "ipinfodb.com": {
+      "0": 1,
+      "1": 1
+    },
+    "iplocation.net": {
+      "0": 1,
+      "1": 1
+    },
+    "sexobazaar.com": {
+      "0": 1,
+      "1": 1
+    },
+    "mod.gov.in": {
+      "0": 1,
+      "1": 1
+    },
+    "getmonero.org": {
+      "0": 1,
+      "1": 1
+    },
+    "stainkepri.ac.id": {
+      "1": 1,
+      "0": 1
+    },
+    "ucoz.ru": {
+      "1": 1,
+      "0": 1
+    },
+    "nnpstv.com": {
+      "0": 1,
+      "1": 1
+    },
+    "privateinternetaccess.com": {
+      "1": 1,
+      "0": 1
+    },
+    "unair.ac.id": {
+      "1": 1,
+      "0": 1
+    },
+    "ip2location.com": {
+      "1": 1,
+      "0": 1
+    },
+    "udc.es": {
+      "0": 1,
+      "1": 1
+    },
+    "poompuhar.com": {
+      "1": 1,
+      "0": 2
+    },
+    "ucoz.com": {
+      "1": 1,
+      "0": 1
+    },
+    "paltalk.com": {
+      "0": 1,
+      "1": 1
+    },
+    "leaguelineup.com": {
+      "1": 1,
+      "0": 1
+    },
+    "tribalpages.com": {
+      "0": 1,
+      "1": 1
+    },
+    "tiny.cc": {
+      "0": 1,
+      "1": 1
+    },
+    "dinus.ac.id": {
+      "0": 1,
+      "1": 1
+    },
+    "noip.com": {
+      "0": 1,
+      "1": 1
+    },
+    "docomo.ne.jp": {
+      "1": 1,
+      "0": 1
+    },
+    "visual-paradigm.com": {
+      "0": 1,
+      "1": 1
+    },
+    "experiencenano.com": {
+      "1": 1,
+      "0": 1
+    },
+    "drivehq.com": {
+      "0": 1,
+      "1": 1
+    },
+    "tawk.to": {
+      "0": 1,
+      "1": 1
+    },
+    "dynu.com": {
+      "1": 1,
+      "0": 1
+    },
+    "bnpb.go.id": {
+      "0": 1,
+      "1": 1
+    },
+    "nycgo.com": {
+      "1": 1,
+      "0": 1
+    },
+    "jaxx.io": {
+      "1": 1,
+      "0": 1
+    },
+    "ecrater.com": {
+      "0": 1,
+      "1": 1
+    }
+  },
+  "domain_grouped_split_feasibility": {
+    "method": "Deterministic greedy 70/15/15 assignment by whole registrable-domain group; IP literals are grouped by exact IP and hosts without a recognized registrable domain are grouped by exact hostname. Groups sorted by descending row count then stable key; global class/group-count deviation cost; not model training or performance evaluation.",
+    "split_counts": {
+      "train": {
+        "rows": 166812,
+        "domain_groups": 128726,
+        "registrable_domains": 128555,
+        "phishing": 71292,
+        "legitimate": 95520
+      },
+      "validation": {
+        "rows": 34492,
+        "domain_groups": 34492,
+        "registrable_domains": 34492,
+        "phishing": 14827,
+        "legitimate": 19665
+      },
+      "test": {
+        "rows": 34491,
+        "domain_groups": 34491,
+        "registrable_domains": 34491,
+        "phishing": 14826,
+        "legitimate": 19665
+      }
+    },
+    "group_overlap": false,
+    "unassigned_rows": 0,
+    "mixed_label_domain_policy": "Keep the full registrable domain in one split; retain mixed-label rows and report conflicts; do not silently relabel or drop. IP/no-PSL host groups stay intact. Conduct sensitivity analysis later."
+  },
+  "url_feature_feasibility": {
+    "available_from_url_text": [
+      "url_length",
+      "hostname_length",
+      "subdomain_count (after PSL extraction)",
+      "dot_count",
+      "hyphen_count",
+      "IP-literal host",
+      "scheme/HTTPS",
+      "suspicious character counts",
+      "path length",
+      "query parameter count (syntactic '&' count)",
+      "percent-encoding indicators",
+      "punycode marker",
+      "character entropy"
+    ],
+    "not_reliably_available_from_url_text": [
+      "domain age/reputation",
+      "page title/content/HTML",
+      "redirect behavior",
+      "certificate validity",
+      "DNS/WHOIS/hosting data",
+      "whether a URL is currently live or benign"
+    ],
+    "aggregate_means": {
+      "url_length": 35.36695434593609,
+      "hostname_length": 21.468898831612204,
+      "dot_count": 2.257142857142857,
+      "hyphen_count": 0.3502491571068089,
+      "https_rows": 0.7805339383786764,
+      "path_length": 3.7373905299094554,
+      "query_parameter_count": 0.06053139379545792,
+      "percent_escape_count": 0.02505566275790411,
+      "suspicious_character_count": 0.03237982145507751,
+      "subdomain_count": 0.9446256281939821
+    },
+    "mean_url_entropy_bits_per_character": 3.96089615664649,
+    "entropy_definition": "Shannon entropy of observed characters in the raw URL string; purely lexical and not a maliciousness probability."
+  },
+  "cleaning_policy": {
+    "raw_source_mutated": false,
+    "working_columns": [
+      "URL",
+      "label"
+    ],
+    "preserve_original_label": true,
+    "internal_mapping": {
+      "0": "phishing (1)",
+      "1": "legitimate (0)"
+    },
+    "invalid_rows_deleted_during_audit": 0,
+    "note": "Audit reports anomalies; it does not silently drop or relabel records. Any later analysis filtering requires a row-level reason manifest."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "status": "DRAFT — NOT APPROVED FOR TRAINING",
+  "created_utc": "2026-11-04T12:16:25.226770+00:00",
+  "dataset_version": "uci-phiusiil-967-2026-11-04-split-v2",
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil%2Bphishing%2Burl%2Bdataset",
+  "dataset_doi": "10.1016/j.cose.2023.103545",
+  "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "candidate_manifest_sha256": "123e1a3571d8463e0841bf0435db2e8f34c034aa592348fd17294ef8ee962dd8",
+  "manifest_filename": "candidate_domain_split_manifest_v2.csv",
+  "preprocessing_version": "url-only-dedup-domain-split-v2-size-aware",
+  "python_version": "3.14.2",
+  "pandas_version": "3.0.3",
+  "tldextract_version": "5.3.0",
+  "public_suffix_snapshot": {
+    "source": "tldextract bundled Mozilla PSL snapshot",
+    "version": "2025-04-07_15-51-09_UTC",
+    "sha256": "b69315c085d53972724b8f2df111ffc329b0c84fe0a47d62c8c91655cc774a38",
+    "private_suffixes_included": true,
+    "network_fetching": false
+  },
+  "grouping_method": "group_key_sha256 hashes the grouping key for an eTLD+1 from the bundled PSL (including private suffixes), canonical IP literal, or exact lowercase hostname fallback for hosts without a recognized suffix; unparseable hosts are quarantined.",
+  "group_key_sha256_semantics": "Covers registrable-domain, IP-literal, and hostname-fallback keys; values are deterministic pseudonymous identifiers, not anonymous identifiers.",
+  "split_method": "Seeded assignment stratified by (group-size bucket, mixed-label flag, majority original label); group quotas follow 70/15/15 ratios, then global and within-stratum class/row deficits choose assignments. A deterministic within-stratum pair-swap refinement follows; groups remain indivisible.",
+  "split_seed": 20261104,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "group_size_buckets": [
+    "1",
+    "2",
+    "3-5",
+    "6-20",
+    "21+"
+  ],
+  "large_group_policy": {
+    "train_only_threshold_samples": 35305,
+    "train_only_threshold_basis": "Strictly greater than the smaller 15% holdout target, rounded down. A group larger than an entire target holdout cannot fit there without exceeding the target; it is kept in train.",
+    "train_only_group_count": 0,
+    "train_only_sample_count": 0,
+    "train_only_groups_by_bucket": {},
+    "eligible_group_count": 197709,
+    "within_stratum_improving_swaps": 100,
+    "stratum_definition": "(group size bucket, contains both original labels, majority original label); equal mixed-label ties use original label 0.",
+    "within_stratum_order": "Seeded shuffle with descending group-size processing and randomized ties; integer stratum quotas from target-ratio deficits; global and within-stratum class/row deficit objective; then up to 100 deterministic improving within-stratum swaps."
+  },
+  "duplicate_treatment": "Exact URL + same label: retain first source occurrence. Exact URL + conflicting labels: quarantine all conflicting rows. Level-2 and level-3 canonical collisions are diagnostic only and are not deduplicated.",
+  "exact_duplicate_summary": {
+    "duplicate_groups": 425,
+    "duplicate_rows_beyond_first": 425,
+    "same_label_duplicate_groups": 425,
+    "same_label_duplicate_rows_removed": 425,
+    "conflicting_duplicate_groups": 0,
+    "conflicting_duplicate_rows_quarantined": 0
+  },
+  "mixed_label_domain_groups_retained": 106,
+  "quarantined_conflicting_sample_count": 0,
+  "quarantined_unparseable_sample_count": 0,
+  "retained_candidate_samples": 235370,
+  "split_statistics": {
+    "train": {
+      "samples": 165090,
+      "domain_groups": 138394,
+      "group_size_distribution": {
+        "1": 133154,
+        "2": 3114,
+        "3-5": 1460,
+        "6-20": 527,
+        "21+": 139
+      },
+      "largest_group_samples": 3079,
+      "mixed_label_domain_groups": 73,
+      "original_label_0_phishing": 70693,
+      "original_label_1_legitimate": 94397,
+      "internal_phishing_label_1": 70693,
+      "internal_legitimate_label_0": 94397,
+      "registrable_domain_groups": 138264,
+      "ip_groups": 120,
+      "hostname_fallback_groups": 10
+    },
+    "validation": {
+      "samples": 35161,
+      "domain_groups": 29658,
+      "group_size_distribution": {
+        "1": 28533,
+        "2": 668,
+        "3-5": 314,
+        "6-20": 113,
+        "21+": 30
+      },
+      "largest_group_samples": 559,
+      "mixed_label_domain_groups": 16,
+      "original_label_0_phishing": 14935,
+      "original_label_1_legitimate": 20226,
+      "internal_phishing_label_1": 14935,
+      "internal_legitimate_label_0": 20226,
+      "registrable_domain_groups": 29635,
+      "ip_groups": 20,
+      "hostname_fallback_groups": 3
+    },
+    "test": {
+      "samples": 35119,
+      "domain_groups": 29657,
+      "group_size_distribution": {
+        "1": 28532,
+        "2": 668,
+        "3-5": 313,
+        "6-20": 114,
+        "21+": 30
+      },
+      "largest_group_samples": 928,
+      "mixed_label_domain_groups": 17,
+      "original_label_0_phishing": 14892,
+      "original_label_1_legitimate": 20227,
+      "internal_phishing_label_1": 14892,
+      "internal_legitimate_label_0": 20227,
+      "registrable_domain_groups": 29639,
+      "ip_groups": 17,
+      "hostname_fallback_groups": 1
+    }
+  },
+  "pairwise_group_intersections": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "all_pairwise_group_intersections_zero": true,
+  "raw_url_in_manifest": false,
+  "plaintext_domain_in_manifest": false,
+  "network_requests_for_submitted_urls": 0,
+  "warning": "Draft v2 candidate for human review only. Do not use for model training until approved and frozen.",
+  "swap_refinement": {
+    "max_swaps": 100,
+    "swaps_performed": 100,
+    "stopped_at_cap": true,
+    "note": "Deterministic pair swaps preserve group and stratum quotas while improving the stated squared-deviation objective. The cap may leave further improving swaps; this is not a global optimum guarantee."
+  }
+}

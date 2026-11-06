@@ -1,0 +1,20 @@
+{
+  "feature_name": "tld_in_suspicious_snapshot",
+  "tlds": [
+    "com", "ru", "top", "net", "xyz", "org", "info", "cc", "online", "sbs",
+    "site", "cfd", "asia", "cyou", "shop", "cn", "qpon", "fun", "click", "icu"
+  ],
+  "source": {
+    "publisher": "Spamhaus",
+    "title": "Botnet Threat Update, July-December 2025",
+    "table": "Most abused top-level domains - number of domains",
+    "period": "2025-07 through 2025-12",
+    "url": "https://content.spamhaus.org/30bc0262-14ee-42d9-93bb-31985ef89497.pdf",
+    "interpretation": "Static top-20 list of TLDs associated with observed botnet command-and-control domains in this report period; it is not a phishing list and does not establish that any individual domain is malicious."
+  },
+  "limitations": [
+    "The list is a dated descriptive snapshot and may become stale.",
+    "Large and widely used TLDs can appear because their total registration volume is large.",
+    "The flag is a weak lexical indicator only, not a reputation verdict."
+  ]
+}

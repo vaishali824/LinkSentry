@@ -1,0 +1,114 @@
+{
+  "status": "DRAFT — NOT APPROVED FOR TRAINING",
+  "created_utc": "2026-11-04T10:57:07.794937+00:00",
+  "dataset_version": "uci-phiusiil-967-2026-11-04",
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil%2Bphishing%2Burl%2Bdataset",
+  "dataset_doi": "10.1016/j.cose.2023.103545",
+  "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "candidate_manifest_sha256": "ad4f1b86bc0038c736c671742cadc6eb679afc0a6ce0c1138cdbec4e1ce1eb65",
+  "manifest_filename": "candidate_domain_split_manifest.csv",
+  "preprocessing_version": "url-only-dedup-domain-split-v1",
+  "python_version": "3.14.2",
+  "pandas_version": "3.0.3",
+  "tldextract_version": "5.3.0",
+  "public_suffix_snapshot": {
+    "source": "tldextract bundled Mozilla PSL snapshot",
+    "version": "2025-04-07_15-51-09_UTC",
+    "sha256": "b69315c085d53972724b8f2df111ffc329b0c84fe0a47d62c8c91655cc774a38",
+    "private_suffixes_included": true,
+    "network_fetching": false
+  },
+  "grouping_method": "eTLD+1 using bundled PSL; IP literals grouped by canonical IP; non-IP hosts without a recognized suffix grouped by exact lowercase hostname; unparseable hosts quarantined.",
+  "split_method": "Seeded deterministic greedy group assignment minimizing global class-count and sample-count deviation from 70/15/15 targets; all URLs from each group remain together. Candidate only, not final frozen split.",
+  "split_seed": 20261104,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "duplicate_treatment": "Exact URL + same label: retain first source occurrence. Exact URL + conflicting labels: quarantine all conflicting rows. Level-2 and level-3 canonical collisions are diagnostic only and are not deduplicated.",
+  "exact_duplicate_summary": {
+    "duplicate_groups": 425,
+    "duplicate_rows_beyond_first": 425,
+    "same_label_duplicate_groups": 425,
+    "same_label_duplicate_rows_removed": 425,
+    "conflicting_duplicate_groups": 0,
+    "conflicting_duplicate_rows_quarantined": 0,
+    "level2": {
+      "collision_groups": 427,
+      "rows_beyond_one_per_group": 427,
+      "distinct_raw_url_variants_beyond_one": 2,
+      "mixed_label_collision_groups": 0
+    },
+    "level3_diagnostic_only": {
+      "collision_groups": 1797,
+      "rows_beyond_one_per_group": 1832,
+      "distinct_raw_url_variants_beyond_one": 1407,
+      "mixed_label_collision_groups": 1
+    }
+  },
+  "normalization_breakdown": {
+    "level2_distinct_raw_groups": 2,
+    "level2_scheme_case_groups": 0,
+    "level2_hostname_case_groups": 0,
+    "level2_default_port_groups": 2,
+    "level2_empty_query_delimiter_groups": 0,
+    "level2_empty_fragment_delimiter_groups": 0,
+    "level2_other_groups": 0,
+    "level3_distinct_raw_groups": 1381,
+    "level3_fragment_variation_groups": 188,
+    "level3_path_variation_groups": 1182,
+    "level3_trailing_slash_only_groups": 1182,
+    "level3_query_variation_groups": 5,
+    "level3_query_order_only_groups": 5,
+    "level3_percent_unreserved_equivalence_groups": 0,
+    "level3_scheme_case_groups": 0,
+    "level3_hostname_case_groups": 0,
+    "level3_default_port_groups": 3,
+    "level3_query_delimiter_presence_groups": 8,
+    "level3_combined_or_other_groups": 17
+  },
+  "mixed_label_domain_groups_retained": 106,
+  "quarantined_conflicting_sample_count": 0,
+  "quarantined_unparseable_sample_count": 0,
+  "retained_candidate_samples": 235370,
+  "split_statistics": {
+    "train": {
+      "samples": 164759,
+      "domain_groups": 127098,
+      "registrable_domain_groups": 126991,
+      "ip_groups": 96,
+      "hostname_fallback_groups": 11,
+      "original_label_0_phishing": 70364,
+      "original_label_1_legitimate": 94395
+    },
+    "validation": {
+      "samples": 35305,
+      "domain_groups": 35305,
+      "registrable_domain_groups": 35279,
+      "ip_groups": 25,
+      "hostname_fallback_groups": 1,
+      "original_label_0_phishing": 15078,
+      "original_label_1_legitimate": 20227
+    },
+    "test": {
+      "samples": 35306,
+      "domain_groups": 35306,
+      "registrable_domain_groups": 35268,
+      "ip_groups": 36,
+      "hostname_fallback_groups": 2,
+      "original_label_0_phishing": 15078,
+      "original_label_1_legitimate": 20228
+    }
+  },
+  "pairwise_group_intersections": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "all_pairwise_group_intersections_zero": true,
+  "raw_url_in_manifest": false,
+  "plaintext_domain_in_manifest": false,
+  "network_requests_for_submitted_urls": 0,
+  "warning": "Draft candidate manifest for human review only. Do not use for model training until approved and frozen."
+}

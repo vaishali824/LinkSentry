@@ -1,0 +1,12 @@
+{
+  "brand_tokens": [
+    "adobe", "amazon", "apple", "docusign", "dropbox", "facebook",
+    "github", "google", "instagram", "microsoft", "netflix", "paypal"
+  ],
+  "source": "Small manually curated LinkSentry heuristic list for research examples and tests. No external lookups or brand database are used at runtime.",
+  "limitations": [
+    "This list is incomplete and may be out of date.",
+    "Exact token matching misses misspellings, visual homographs, encoded or split tokens, and newly impersonated brands.",
+    "A listed token in a path or subdomain is not proof of impersonation; legitimate uses are possible."
+  ]
+}

@@ -1,0 +1,18 @@
+# Local datasets and derived audit artifacts
+data/raw/*
+!data/raw/README.md
+data/processed/
+!data/processed/
+data/processed/*
+!data/processed/README.md
+!data/processed/*.metadata.json
+
+# Model artifacts and local experiment outputs
+models/*
+data/local_only/*
+
+# Python environments and caches
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/

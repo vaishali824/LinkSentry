@@ -1,0 +1,421 @@
+{
+  "status": "FROZEN",
+  "created_utc": "2026-11-04T12:16:25.226770+00:00",
+  "dataset_version": "uci-phiusiil-967-2026-11-04-split-v2",
+  "source": "https://archive.ics.uci.edu/dataset/967/phiusiil%2Bphishing%2Burl%2Bdataset",
+  "dataset_doi": "10.1016/j.cose.2023.103545",
+  "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "candidate_manifest_sha256": "123e1a3571d8463e0841bf0435db2e8f34c034aa592348fd17294ef8ee962dd8",
+  "manifest_filename": "frozen_domain_split_manifest_v2.csv",
+  "preprocessing_version": "url-only-dedup-domain-split-v2-size-aware",
+  "python_version": "3.14.2",
+  "pandas_version": "3.0.3",
+  "tldextract_version": "5.3.0",
+  "public_suffix_snapshot": {
+    "source": "tldextract bundled Mozilla PSL snapshot",
+    "version": "2025-04-07_15-51-09_UTC",
+    "sha256": "b69315c085d53972724b8f2df111ffc329b0c84fe0a47d62c8c91655cc774a38",
+    "private_suffixes_included": true,
+    "network_fetching": false
+  },
+  "grouping_method": "group_key_sha256 hashes the grouping key for an eTLD+1 from the bundled PSL (including private suffixes), canonical IP literal, or exact lowercase hostname fallback for hosts without a recognized suffix; unparseable hosts are quarantined.",
+  "group_key_sha256_semantics": "Covers registrable-domain, IP-literal, and hostname-fallback keys; values are deterministic pseudonymous identifiers, not anonymous identifiers.",
+  "split_method": "Seeded assignment stratified by (group-size bucket, mixed-label flag, majority original label); group quotas follow 70/15/15 ratios, then global and within-stratum class/row deficits choose assignments. A deterministic within-stratum pair-swap refinement follows; groups remain indivisible.",
+  "split_seed": 20261104,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "group_size_buckets": [
+    "1",
+    "2",
+    "3-5",
+    "6-20",
+    "21+"
+  ],
+  "large_group_policy": {
+    "train_only_threshold_samples": 35305,
+    "train_only_threshold_basis": "Strictly greater than the smaller 15% holdout target, rounded down. A group larger than an entire target holdout cannot fit there without exceeding the target; it is kept in train.",
+    "train_only_group_count": 0,
+    "train_only_sample_count": 0,
+    "train_only_groups_by_bucket": {},
+    "eligible_group_count": 197709,
+    "within_stratum_improving_swaps": 100,
+    "stratum_definition": "(group size bucket, contains both original labels, majority original label); equal mixed-label ties use original label 0.",
+    "within_stratum_order": "Seeded shuffle with descending group-size processing and randomized ties; integer stratum quotas from target-ratio deficits; global and within-stratum class/row deficit objective; then up to 100 deterministic improving within-stratum swaps."
+  },
+  "duplicate_treatment": "Exact URL + same label: retain first source occurrence. Exact URL + conflicting labels: quarantine all conflicting rows. Level-2 and level-3 canonical collisions are diagnostic only and are not deduplicated.",
+  "exact_duplicate_summary": {
+    "duplicate_groups": 425,
+    "duplicate_rows_beyond_first": 425,
+    "same_label_duplicate_groups": 425,
+    "same_label_duplicate_rows_removed": 425,
+    "conflicting_duplicate_groups": 0,
+    "conflicting_duplicate_rows_quarantined": 0
+  },
+  "mixed_label_domain_groups_retained": 106,
+  "quarantined_conflicting_sample_count": 0,
+  "quarantined_unparseable_sample_count": 0,
+  "retained_candidate_samples": 235370,
+  "split_statistics": {
+    "train": {
+      "samples": 165090,
+      "domain_groups": 138394,
+      "group_size_distribution": {
+        "1": 133154,
+        "2": 3114,
+        "3-5": 1460,
+        "6-20": 527,
+        "21+": 139
+      },
+      "largest_group_samples": 3079,
+      "mixed_label_domain_groups": 73,
+      "original_label_0_phishing": 70693,
+      "original_label_1_legitimate": 94397,
+      "internal_phishing_label_1": 70693,
+      "internal_legitimate_label_0": 94397,
+      "registrable_domain_groups": 138264,
+      "ip_groups": 120,
+      "hostname_fallback_groups": 10
+    },
+    "validation": {
+      "samples": 35161,
+      "domain_groups": 29658,
+      "group_size_distribution": {
+        "1": 28533,
+        "2": 668,
+        "3-5": 314,
+        "6-20": 113,
+        "21+": 30
+      },
+      "largest_group_samples": 559,
+      "mixed_label_domain_groups": 16,
+      "original_label_0_phishing": 14935,
+      "original_label_1_legitimate": 20226,
+      "internal_phishing_label_1": 14935,
+      "internal_legitimate_label_0": 20226,
+      "registrable_domain_groups": 29635,
+      "ip_groups": 20,
+      "hostname_fallback_groups": 3
+    },
+    "test": {
+      "samples": 35119,
+      "domain_groups": 29657,
+      "group_size_distribution": {
+        "1": 28532,
+        "2": 668,
+        "3-5": 313,
+        "6-20": 114,
+        "21+": 30
+      },
+      "largest_group_samples": 928,
+      "mixed_label_domain_groups": 17,
+      "original_label_0_phishing": 14892,
+      "original_label_1_legitimate": 20227,
+      "internal_phishing_label_1": 14892,
+      "internal_legitimate_label_0": 20227,
+      "registrable_domain_groups": 29639,
+      "ip_groups": 17,
+      "hostname_fallback_groups": 1
+    }
+  },
+  "pairwise_group_intersections": {
+    "train_validation": 0,
+    "train_test": 0,
+    "validation_test": 0
+  },
+  "all_pairwise_group_intersections_zero": true,
+  "raw_url_in_manifest": false,
+  "plaintext_domain_in_manifest": false,
+  "network_requests_for_submitted_urls": 0,
+  "warning": "Draft v2 candidate for human review only. Do not use for model training until approved and frozen.",
+  "swap_refinement": {
+    "max_swaps": 100,
+    "swaps_performed": 100,
+    "stopped_at_cap": true,
+    "note": "Deterministic pair swaps preserve group and stratum quotas while improving the stated squared-deviation objective. The cap may leave further improving swaps; this is not a global optimum guarantee."
+  },
+  "candidate_status_at_freeze": "DRAFT — NOT APPROVED FOR TRAINING",
+  "freeze_timestamp_utc": "2026-11-04T12:33:37.166627+00:00",
+  "frozen_manifest_sha256": "123e1a3571d8463e0841bf0435db2e8f34c034aa592348fd17294ef8ee962dd8",
+  "manifest_sha256": "123e1a3571d8463e0841bf0435db2e8f34c034aa592348fd17294ef8ee962dd8",
+  "script_git_commit_hash": null,
+  "script_git_commit_hash_unavailable_reason": "Workspace is not a Git repository; git rev-parse HEAD returned fatal: not a git repository.",
+  "freeze_runtime_versions": {
+    "python": "3.14.2",
+    "pandas": "3.0.3",
+    "tldextract": "5.3.0",
+    "numpy": "2.4.4",
+    "pytest": "9.1.1"
+  },
+  "pre_freeze_checks": {
+    "verbose_pytest": "passed: 13 tests",
+    "candidate_sha256_matches_metadata": true,
+    "pairwise_group_intersections_zero": true,
+    "quarantined_rows": 0,
+    "mixed_label_groups": 106,
+    "all_groups_single_split": true,
+    "temporary_regeneration_byte_for_byte_match": true
+  },
+  "concentration_report_top_10_by_split": {
+    "train": [
+      {
+        "group_key_sha256": "a8dcbbbd5c167f320ac22db4583af6cc57b7e4b6edbdc591066c232c56ba4c8d",
+        "samples": 3079,
+        "split_share_percent": 1.8650433097098553,
+        "original_label_0_phishing": 3079,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "0037d037dcd30ec4c3ae5622658a4eca5e198c272fc1d7f7e64af5ba22fbc266",
+        "samples": 1552,
+        "split_share_percent": 0.9400932824519959,
+        "original_label_0_phishing": 1552,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "a9b698e5606d7f44165993238c3ff084b2078e8d4d198c9076dfd424bd6ab18b",
+        "samples": 782,
+        "split_share_percent": 0.4736810224725907,
+        "original_label_0_phishing": 782,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "a642f4da84e12b045b210a7db550a4729ac76d390cdf0a9636d6db0b84a120c8",
+        "samples": 770,
+        "split_share_percent": 0.46641225997940516,
+        "original_label_0_phishing": 770,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "a1ecd055f815b58ff4dad4d6bfc8f25ca7a8df5a9ddae7a583fd8b8b412398a9",
+        "samples": 552,
+        "split_share_percent": 0.33436307468653464,
+        "original_label_0_phishing": 552,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "b7e5c98e306c10364e8f74c33de71fd9860e6facf54b38419bf21a14dd88e47f",
+        "samples": 468,
+        "split_share_percent": 0.28348173723423586,
+        "original_label_0_phishing": 468,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "3305e9fb19c62dd2dabb4811f9444948457813d8efa2f26fdaab926ec809a2f2",
+        "samples": 427,
+        "split_share_percent": 0.25864679871585194,
+        "original_label_0_phishing": 427,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "f5376390e679ae012dc81e88af2a4a3a4e2b6a3fb9f44ee9350095e9ba6bcc68",
+        "samples": 393,
+        "split_share_percent": 0.2380519716518263,
+        "original_label_0_phishing": 393,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "713971e0e0b0bc4fbb48c0ce8719ede5d4a858565b85f1523108ee884d013d17",
+        "samples": 327,
+        "split_share_percent": 0.19807377793930583,
+        "original_label_0_phishing": 327,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "dee5adf3e03c71165c84bde540f963901759c6ef5de35728ce24b4b56f10b047",
+        "samples": 304,
+        "split_share_percent": 0.1841419831607002,
+        "original_label_0_phishing": 304,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      }
+    ],
+    "validation": [
+      {
+        "group_key_sha256": "ab9a62a68a13a49595e76a845d5e02d9931b7372b0aeb4a0c63a4b32ed1e14eb",
+        "samples": 559,
+        "split_share_percent": 1.5898296407951993,
+        "original_label_0_phishing": 559,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "2d279b21c06a388467ddccc3903fd42bd9b921c8b0801c99083ec671a37f9e83",
+        "samples": 359,
+        "split_share_percent": 1.0210176047325161,
+        "original_label_0_phishing": 359,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "ce5a351317b346e11e183b8c5a1d3d046bb2c4d590a3171f554d5a85c6958bcc",
+        "samples": 198,
+        "split_share_percent": 0.5631239157020562,
+        "original_label_0_phishing": 198,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "11f2cb2bdc70377c02468cbd6e7d07999766ea62f0f29c79adfd6e56f900ddc3",
+        "samples": 190,
+        "split_share_percent": 0.5403714342595489,
+        "original_label_0_phishing": 190,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "20be6539891e37d68344a52698d642d27de3ee654e65d08046729788160facf9",
+        "samples": 176,
+        "split_share_percent": 0.5005545917351611,
+        "original_label_0_phishing": 176,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "396e10d3d47d6625df38e63dd17c6ecda8bbe4766962952c96776c22ec4cd0db",
+        "samples": 166,
+        "split_share_percent": 0.47211398993202697,
+        "original_label_0_phishing": 166,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "863824e1805d3e6ce7db809250fd4e1fe60d27399d52eebe1fd5416d06f952c6",
+        "samples": 146,
+        "split_share_percent": 0.41523278632575866,
+        "original_label_0_phishing": 146,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "29a4c4f28f8d2f9bf2f5f71808cd3fa74b401ec0599b74c83b19fe0007e67db5",
+        "samples": 127,
+        "split_share_percent": 0.36119564289980377,
+        "original_label_0_phishing": 127,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "05834864c4cb40d52fabbe62d7ab122b51a163c6abcfc24c4abc01b808177dad",
+        "samples": 126,
+        "split_share_percent": 0.35835158271949036,
+        "original_label_0_phishing": 126,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "9739361743d49e9882635c3c0266e93cbe30fce3d9668005e4f032bde73f35ad",
+        "samples": 108,
+        "split_share_percent": 0.3071584994738489,
+        "original_label_0_phishing": 108,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      }
+    ],
+    "test": [
+      {
+        "group_key_sha256": "4bc3111e8ff7a29764d5467c4df071c0d409a0d35c40cff60feb8e1f7553e4e7",
+        "samples": 928,
+        "split_share_percent": 2.642444260941371,
+        "original_label_0_phishing": 928,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": true
+      },
+      {
+        "group_key_sha256": "20ad0effc797af882eb3586d6f32e3bd46705376cb27a59cfcc7a5e4f638b75e",
+        "samples": 183,
+        "split_share_percent": 0.5210854523192574,
+        "original_label_0_phishing": 183,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "8003f8bbae686e3967003dda604fdd43a36151efbb56d59de7254382845dc03b",
+        "samples": 172,
+        "split_share_percent": 0.48976337595034025,
+        "original_label_0_phishing": 172,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "f6b8dbc9adefd3bba35718f37816e551c3898f746d1513b17a8c73d50a82c891",
+        "samples": 161,
+        "split_share_percent": 0.45844129958142316,
+        "original_label_0_phishing": 161,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "c195bc5fabfed58bbfc693251e6bc792d8a02ba0129d265711fb0ca5eb44a4ca",
+        "samples": 139,
+        "split_share_percent": 0.39579714684358897,
+        "original_label_0_phishing": 139,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "8a6e0b4b631ba18096d227620be04566458e07a62f77a9d79656cd0cadd52539",
+        "samples": 135,
+        "split_share_percent": 0.38440730089125547,
+        "original_label_0_phishing": 135,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "acd5f6cc7e9048107211b8c5cc1060cfb0ef4961113f7877f92ef2c853b401e6",
+        "samples": 117,
+        "split_share_percent": 0.3331529941057547,
+        "original_label_0_phishing": 117,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "71a53138f5cbd6cfaeb2f0e1e3f05cc56fa6a5e760a4d1da39886fe105455083",
+        "samples": 115,
+        "split_share_percent": 0.32745807112958797,
+        "original_label_0_phishing": 115,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "b689bb35492f642d74c8968e089e1dc9a82aaa070b8b47a0c0b28bbc8cd8fc67",
+        "samples": 99,
+        "split_share_percent": 0.28189868732025397,
+        "original_label_0_phishing": 99,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      },
+      {
+        "group_key_sha256": "314249730aa244fed8e6f9a1a69e31a22c9b16034c8bb1b4bfb29086b343b239",
+        "samples": 98,
+        "split_share_percent": 0.2790512258321706,
+        "original_label_0_phishing": 98,
+        "original_label_1_legitimate": 0,
+        "over_2_percent": false
+      }
+    ]
+  },
+  "read_only_requested": true,
+  "post_freeze_verification": {
+    "verifier_command": "py -m scripts.verify_frozen_split",
+    "verifier_result": "PASS",
+    "frozen_sha256_verified": true,
+    "pairwise_group_intersections_zero": true,
+    "quarantined_rows": 0,
+    "multi_split_groups": 0,
+    "rows": 235370,
+    "full_pytest_command": "py -m pytest -v",
+    "full_pytest_result": "17 passed in 2.59s"
+  }
+}
