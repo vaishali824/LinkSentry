@@ -16,3 +16,7 @@ data/local_only/*
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# large pseudonymous split manifests (regenerate from raw data + seed)
+data/splits/*.csv
+data/splits/**/*.csv
