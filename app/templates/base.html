@@ -3,16 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LinkSentry</title>
+  <meta name="theme-color" content="#071015">
+  <meta name="description" content="Offline URL threat analysis console">
+  <title>{% block title %}LinkSentry // Threat Analysis{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>LinkSentry</h1>
-      <p>Offline URL-only phishing research demo</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="LinkSentry home">
+        <span class="brand-mark" aria-hidden="true">LS</span>
+        <span class="brand-name">LINK<span>SENTRY</span><small>THREAT ANALYSIS CONSOLE</small></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="environment"><span class="pulse-dot"></span> LOCAL ANALYSIS NODE</span>
+        <span class="topbar-divider"></span>
+        <span class="offline-label"><span aria-hidden="true">⊘</span> OFFLINE MODE</span>
+      </div>
     </header>
-    {% block content %}{% endblock %}
-  </main>
+    <main>
+      <div class="eyebrow"><span class="eyebrow-line"></span> URL INTELLIGENCE / <span>{% block section %}ANALYZER{% endblock %}</span></div>
+      {% block content %}{% endblock %}
+      <footer class="footer">
+        <span>LINKSENTRY <span class="footer-version">RESEARCH BUILD</span></span>
+        <span>NO NETWORK REQUESTS · NO URL STORAGE</span>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>

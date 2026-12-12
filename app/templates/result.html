@@ -1,35 +1,57 @@
 {% extends "base.html" %}
+{% block title %}LinkSentry // Analysis Result{% endblock %}
+{% block section %}ASSESSMENT{% endblock %}
 {% block content %}
-<section aria-labelledby="result-title">
-  <h2 id="result-title">Assessment</h2>
-  <dl>
-    <dt>Submitted URL</dt>
-    <dd class="submitted-url">{{ result.raw_url }}</dd>
-    <dt>Model estimate</dt>
-    <dd class="category category-{{ result.severity }}">{{ result.category }}</dd>
-    {% if not result.model_unavailable %}
-    <dt>Raw model score</dt>
-    <dd>{{ result.score }}</dd>
-    <dt>Configured threshold</dt>
-    <dd>{{ result.threshold }}</dd>
-    <dt>Model</dt>
-    <dd>{{ result.model_name }}</dd>
-    {% endif %}
-  </dl>
-  <p>{{ result.message }}</p>
+<section class="result-workspace" aria-labelledby="result-title">
+  <div class="result-heading">
+    <div>
+      <p class="kicker"><span class="kicker-dot"></span> ANALYSIS COMPLETE</p>
+      <h1 id="result-title">Signal report</h1>
+    </div>
+    <span class="report-id">REPORT // LOCAL</span>
+  </div>
 
-  {% if result.indicators %}
-  <h3>Observed indicators</h3>
-  <ul>
-    {% for indicator in result.indicators %}
-    <li>{{ indicator.text }} <code>{{ indicator.feature }}={{ indicator.value }}</code></li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p>No configured factual indicator was observed.</p>
-  {% endif %}
+  <section class="panel target-panel" aria-label="Submitted target">
+    <div class="panel-heading">
+      <div><span class="panel-index">TARGET STRING</span><h2>Submitted URL</h2></div>
+      <span class="inert-tag">INERT TEXT</span>
+    </div>
+    <p class="submitted-url">{{ result.raw_url }}</p>
+  </section>
 
-  <p><strong>Unknown threats may be missed.</strong> URL text alone cannot establish safety.</p>
-  <a class="button" href="{{ url_for('index') }}">Analyze another URL</a>
+  <div class="result-grid">
+    <section class="panel verdict-panel verdict-{{ result.severity }}" aria-labelledby="verdict-label">
+      <div class="panel-heading">
+        <div><span class="panel-index">01 / MODEL ASSESSMENT</span><h2 id="verdict-label">Classification</h2></div>
+        <span class="verdict-indicator" aria-hidden="true"></span>
+      </div>
+      <p class="category category-{{ result.severity }}">{{ result.category }}</p>
+      <p class="verdict-caption">{{ result.message }}</p>
+      {% if not result.model_unavailable %}
+      <div class="score-row"><span>RAW MODEL SCORE</span><strong>{{ result.score }}</strong></div>
+      <progress class="score-track" max="1" value="{{ result.score }}" aria-label="Raw model score"></progress>
+      <div class="score-meta"><span>MODEL: {{ result.model_name }}</span><span>THRESHOLD: {{ result.threshold }}</span></div>
+      {% endif %}
+    </section>
+
+    <section class="panel evidence-panel" aria-labelledby="evidence-title">
+      <div class="panel-heading">
+        <div><span class="panel-index">02 / OBSERVATIONS</span><h2 id="evidence-title">Evidence log</h2></div>
+        <span class="evidence-count">{{ result.indicators|length }} ITEMS</span>
+      </div>
+      {% if result.indicators %}
+      <ul class="evidence-list">
+        {% for indicator in result.indicators %}
+        <li><span class="evidence-marker" aria-hidden="true">›</span><span class="evidence-copy">{{ indicator.text }}<code>{{ indicator.feature }} = {{ indicator.value }}</code></span></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty-evidence">No configured indicators were observed in the analyzed features.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="caveat"><span class="caveat-icon" aria-hidden="true">!</span><p><strong>Research estimate, not a safety guarantee.</strong> URL text alone cannot establish intent; unknown threats may be missed.</p></div>
+  <a class="button back-button" href="{{ url_for('index') }}"><span aria-hidden="true">←</span> ANALYZE ANOTHER URL</a>
 </section>
 {% endblock %}

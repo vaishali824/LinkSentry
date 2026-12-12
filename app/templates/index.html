@@ -1,17 +1,53 @@
 {% extends "base.html" %}
+{% block title %}LinkSentry // Analyze URL{% endblock %}
 {% block content %}
-<section aria-labelledby="form-title">
-  <h2 id="form-title">Analyze a URL</h2>
+<section class="workspace" aria-labelledby="form-title">
+  <div class="hero-copy">
+    <p class="kicker"><span class="kicker-dot"></span> INSPECTION MODULE 01</p>
+    <h1 id="form-title">Trace the signal.<br><span>Read the risk.</span></h1>
+    <p class="hero-description">Inspect URL structure with local lexical analysis. No browsing, DNS lookups, or external reputation checks.</p>
+  </div>
+
+  <div class="analysis-layout">
+    <section class="panel input-panel" aria-label="URL input">
+      <div class="panel-heading">
+        <div>
+          <span class="panel-index">01 / INPUT</span>
+          <h2>Target string</h2>
+        </div>
+        <span class="panel-status"><span class="tiny-dot"></span> READY</span>
+      </div>
   {% if error %}
-  <p class="error" role="alert">{{ error }}</p>
+  <p class="error" role="alert"><span aria-hidden="true">!</span> {{ error }}</p>
   {% endif %}
   <form method="post" action="{{ url_for('analyze') }}">
-    <label for="url">Full URL</label>
-    <input id="url" name="url" type="text" maxlength="2048"
-           placeholder="https://example.com/login"
+    <label for="url">FULL URL <span>HTTP / HTTPS REQUIRED</span></label>
+    <div class="input-wrap">
+      <span class="input-prefix" aria-hidden="true">↳</span>
+      <input id="url" name="url" type="text" maxlength="2048"
+           placeholder="https://domain.example/path"
            value="{{ submitted_url if submitted_url is defined else '' }}" required>
-    <button type="submit">Analyze offline</button>
+    </div>
+    <button type="submit"><span>RUN ANALYSIS</span><span class="button-arrow" aria-hidden="true">↗</span></button>
   </form>
-  <p class="privacy">No URL is fetched, resolved, logged, or stored by this app.</p>
+      <p class="privacy"><span class="lock-icon" aria-hidden="true">▣</span> INPUT STAYS LOCAL <span class="privacy-divider">/</span> URL IS NEVER OPENED OR STORED</p>
+    </section>
+
+    <aside class="panel protocol-panel" aria-label="Analysis protocol">
+      <div class="panel-heading">
+        <div>
+          <span class="panel-index">02 / PROTOCOL</span>
+          <h2>Analysis stack</h2>
+        </div>
+        <span class="protocol-glyph" aria-hidden="true">⌁</span>
+      </div>
+      <ul class="protocol-list">
+        <li><span class="protocol-number">A</span><span>URL structure parsing</span><span class="protocol-check">●</span></li>
+        <li><span class="protocol-number">B</span><span>Lexical feature scan</span><span class="protocol-check">●</span></li>
+        <li><span class="protocol-number">C</span><span>Local model estimate</span><span class="protocol-check">●</span></li>
+      </ul>
+      <div class="protocol-note"><span class="note-mark">i</span><p>URL-only analysis is limited. A low-risk result is not proof that a destination is safe.</p></div>
+    </aside>
+  </div>
 </section>
 {% endblock %}

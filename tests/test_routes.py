@@ -19,7 +19,8 @@ def test_index_renders():
     client = create_app().test_client()
     response = client.get("/")
     assert response.status_code == 200
-    assert b"Analyze a URL" in response.data
+    assert b"Trace the signal." in response.data
+    assert b"LOCAL ANALYSIS NODE" in response.data
 
 
 def test_health_endpoint():
