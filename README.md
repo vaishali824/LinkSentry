@@ -39,6 +39,8 @@ Open <http://127.0.0.1:5000>. The server binds only to the local machine.
 
 The repository includes a Render deployment blueprint in `render.yaml`.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/vaishali824/LinkSentry)
+
 1. Open https://dashboard.render.com
 2. Choose **New > Blueprint**
 3. Connect `vaishali824/LinkSentry`
