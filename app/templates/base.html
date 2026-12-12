@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkSentry</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LinkSentry</h1>
+      <p>Offline URL-only phishing research demo</p>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

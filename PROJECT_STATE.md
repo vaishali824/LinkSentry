@@ -21,6 +21,9 @@ research-integrity standards. Target: Microsoft Security Research Internship int
 - 5A: all legitimate URLs are https + empty path + leading www; H1 inconclusive, H2 supported
 - 5B: H3 supported (format-matched slice recall 0.41 LR / 0.65 HGB); H4 inconclusive
   (host-only N1 PR-AUC about 0.81 LR / 0.84 HGB; no-skill 0.425). 49 tests pass.
+- Local-only Flask MVP with URL policy validation, factual indicators, candidate model
+  prediction adapter, escaped templates, security headers, setup/run documentation,
+  and route/policy tests. 63 tests pass.
 
 ## Verify commands
 py -m scripts.verify_frozen_split
@@ -30,4 +33,4 @@ py -m pytest -q -v
 
 ## Next
 5C: independent second dataset, provenance audit (research only), then cross-dataset
-evaluation. Then the one-time test evaluation, explainability layer, Flask app, README.
+evaluation. Then the one-time test evaluation and any approved production hardening.

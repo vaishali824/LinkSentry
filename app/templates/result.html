@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section aria-labelledby="result-title">
+  <h2 id="result-title">Assessment</h2>
+  <dl>
+    <dt>Submitted URL</dt>
+    <dd class="submitted-url">{{ result.raw_url }}</dd>
+    <dt>Model estimate</dt>
+    <dd class="category category-{{ result.severity }}">{{ result.category }}</dd>
+    {% if not result.model_unavailable %}
+    <dt>Score</dt>
+    <dd>{{ result.score }}</dd>
+    <dt>Configured threshold</dt>
+    <dd>{{ result.threshold }}</dd>
+    <dt>Model</dt>
+    <dd>{{ result.model_name }}</dd>
+    {% endif %}
+  </dl>
+  <p>{{ result.message }}</p>
+
+  {% if result.indicators %}
+  <h3>Observed indicators</h3>
+  <ul>
+    {% for indicator in result.indicators %}
+    <li>{{ indicator.text }} <code>{{ indicator.feature }}={{ indicator.value }}</code></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No configured factual indicator was observed.</p>
+  {% endif %}
+
+  <p><strong>Unknown threats may be missed.</strong> URL text alone cannot establish safety.</p>
+  <a class="button" href="{{ url_for('index') }}">Analyze another URL</a>
+</section>
+{% endblock %}

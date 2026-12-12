@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section aria-labelledby="form-title">
+  <h2 id="form-title">Analyze a URL</h2>
+  {% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('analyze') }}">
+    <label for="url">Full URL</label>
+    <input id="url" name="url" type="text" maxlength="2048"
+           placeholder="https://example.com/login"
+           value="{{ submitted_url if submitted_url is defined else '' }}" required>
+    <button type="submit">Analyze offline</button>
+  </form>
+  <p class="privacy">No URL is fetched, resolved, logged, or stored by this app.</p>
+</section>
+{% endblock %}
