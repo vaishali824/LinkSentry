@@ -30,6 +30,21 @@ body {
   background-size: auto, 40px 40px, 40px 40px, auto;
 }
 
+body::after {
+  position: fixed;
+  z-index: 0;
+  right: max(2vw, calc((100vw - 1300px) / 2));
+  bottom: -7vh;
+  width: min(41vw, 520px);
+  height: min(88vh, 720px);
+  pointer-events: none;
+  content: "";
+  opacity: 0.19;
+  background: url("cyber-figure.svg") center bottom / contain no-repeat;
+  filter: drop-shadow(0 0 22px rgba(48, 194, 177, 0.1));
+  animation: figure-arrive 1.2s 180ms ease-out both;
+}
+
 body::before {
   position: fixed;
   z-index: 0;
@@ -39,6 +54,32 @@ body::before {
   opacity: 0.12;
   background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(141, 255, 242, 0.045) 4px);
 }
+
+.ambient-rain {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: rgba(98, 229, 208, 0.25);
+  font: 10px/2.1 var(--mono);
+  mask-image: linear-gradient(transparent, #000 14%, #000 74%, transparent);
+}
+
+.code-stream {
+  position: absolute;
+  top: -12%;
+  display: block;
+  white-space: nowrap;
+  text-shadow: 0 0 8px rgba(98, 229, 208, 0.3);
+  animation: code-fall 25s linear infinite;
+}
+
+.stream-one { left: 7%; animation-duration: 27s; }
+.stream-two { left: 24%; animation-delay: -12s; animation-duration: 34s; color: rgba(98, 229, 208, 0.19); }
+.stream-three { left: 62%; animation-delay: -5s; animation-duration: 31s; }
+.stream-four { left: 79%; animation-delay: -19s; animation-duration: 37s; color: rgba(98, 229, 208, 0.19); }
+.stream-five { left: 93%; animation-delay: -9s; animation-duration: 29s; }
 
 .app-shell {
   position: relative;
@@ -329,6 +370,16 @@ button:active,
   50% { opacity: 0.65; box-shadow: 0 0 4px rgba(98, 229, 208, 0.35); }
 }
 
+@keyframes code-fall {
+  from { transform: translateY(0); }
+  to { transform: translateY(140vh); }
+}
+
+@keyframes figure-arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 0.19; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
@@ -336,4 +387,15 @@ button:active,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .ambient-rain { display: none; }
+}
+
+@media (max-width: 720px) {
+  body::after { right: -17vw; width: min(73vw, 420px); height: 66vh; opacity: 0.11; }
+  .ambient-rain { opacity: 0.8; }
+  .stream-one { left: 4%; }
+  .stream-two { left: 35%; }
+  .stream-three { left: 72%; }
+  .stream-four,
+  .stream-five { display: none; }
 }
