@@ -1,0 +1,11 @@
+{
+  "domains": [
+    "github.com"
+  ],
+  "source": "Small manually maintained LinkSentry MVP allowlist.",
+  "limitations": [
+    "A reputable domain does not make every path or account on it safe.",
+    "This policy does not verify the destination and does not replace URL inspection.",
+    "Do not interpret a green result as guaranteed safety."
+  ]
+}

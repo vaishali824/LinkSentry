@@ -17,6 +17,7 @@ class PredictionUnavailable(RuntimeError):
             "raw_url": raw_url,
             "category": "Unavailable",
             "severity": "gray",
+            "policy_override": False,
             "score": None,
             "threshold": None,
             "model_name": "unknown",

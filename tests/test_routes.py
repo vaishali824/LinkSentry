@@ -1,5 +1,5 @@
 from app import create_app
-from app.services.assessment import classify_score
+from app.services.assessment import classify_score, is_reputable_domain
 
 
 def test_score_severity_bands():
@@ -7,6 +7,12 @@ def test_score_severity_bands():
     assert classify_score(threshold, threshold) == ("Phishing", "red")
     assert classify_score(0.75, threshold) == ("Likely suspicious", "orange")
     assert classify_score(0.499, threshold) == ("No strong phishing signal", "green")
+
+
+def test_reputable_domain_policy_matches_only_the_domain_and_subdomains():
+    assert is_reputable_domain("github.com")
+    assert is_reputable_domain("www.github.com")
+    assert not is_reputable_domain("github.com.evil.example")
 
 
 def test_index_renders():
