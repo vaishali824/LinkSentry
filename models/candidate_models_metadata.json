@@ -1,0 +1,68 @@
+{
+  "status": "candidate artifacts only; no final model selected",
+  "training_rows": 165090,
+  "features": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "subdomain_count",
+    "at_sign_count",
+    "double_slash_count",
+    "percent_sign_count",
+    "equals_count",
+    "ampersand_count",
+    "question_mark_count",
+    "underscore_count",
+    "host_is_ip",
+    "host_is_ipv4",
+    "host_is_ipv6",
+    "host_is_noncanonical_ip_like",
+    "host_ip_decimal_form",
+    "host_ip_hex_form",
+    "host_ip_octal_form",
+    "host_has_punycode",
+    "host_has_non_ascii",
+    "scheme_is_https",
+    "percent_escape_count",
+    "percent_encoding_ratio",
+    "malformed_percent_escape_count",
+    "query_parameter_count",
+    "host_shannon_entropy",
+    "url_shannon_entropy",
+    "non_default_port_present",
+    "userinfo_present",
+    "tld_in_suspicious_snapshot",
+    "brand_token_in_subdomain_or_path",
+    "brand_token_in_registrable_domain",
+    "brand_token_off_domain_count",
+    "brand_token_registrable_domain_count",
+    "parse_failed"
+  ],
+  "source_results": "reports/model_results_validation.json",
+  "candidates": {
+    "majority_dummy": {
+      "configuration": "default",
+      "artifact": "candidate_majority_dummy.joblib"
+    },
+    "prior_only": {
+      "configuration": "default",
+      "artifact": "candidate_prior_only.joblib"
+    },
+    "logistic_regression": {
+      "configuration": "C=1.0",
+      "artifact": "candidate_logistic_regression.joblib"
+    },
+    "random_forest": {
+      "configuration": "trees=150,max_features=sqrt",
+      "artifact": "candidate_random_forest.joblib"
+    },
+    "hist_gradient_boosting": {
+      "configuration": "max_iter=100,l2=0.0",
+      "artifact": "candidate_hist_gradient_boosting.joblib"
+    }
+  }
+}

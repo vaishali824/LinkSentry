@@ -7,6 +7,10 @@ from app.services.predictor import PredictionUnavailable
 
 
 def register_routes(app: Flask) -> None:
+    @app.get("/health")
+    def health():
+        return {"status": "ok"}, 200
+
     @app.post("/")
     def analyze():
         content_type = request.mimetype

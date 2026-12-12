@@ -35,6 +35,18 @@ If PowerShell blocks activation, use:
 
 Open <http://127.0.0.1:5000>. The server binds only to the local machine.
 
+## Public deployment
+
+The repository includes a Render deployment blueprint in `render.yaml`.
+
+1. Open https://dashboard.render.com
+2. Choose **New > Blueprint**
+3. Connect `vaishali824/LinkSentry`
+4. Apply the blueprint
+5. Render will provide a public `*.onrender.com` URL
+
+The deployed service starts with Gunicorn and binds to the platform-provided port.
+
 ## Verify
 
 ```powershell

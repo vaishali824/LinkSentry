@@ -16,6 +16,12 @@ def test_index_renders():
     assert b"Analyze a URL" in response.data
 
 
+def test_health_endpoint():
+    response = create_app().test_client().get("/health")
+    assert response.status_code == 200
+    assert response.json == {"status": "ok"}
+
+
 def test_invalid_url_is_rejected():
     client = create_app().test_client()
     response = client.post("/", data={"url": "example.com"})

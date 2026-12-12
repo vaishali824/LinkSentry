@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: linksentry
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    healthCheckPath: /health

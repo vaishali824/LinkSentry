@@ -9,6 +9,8 @@ data/processed/*
 
 # Model artifacts and local experiment outputs
 models/*
+!models/candidate_hist_gradient_boosting.joblib
+!models/candidate_models_metadata.json
 data/local_only/*
 
 # Python environments and caches
